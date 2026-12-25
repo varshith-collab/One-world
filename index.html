@@ -34,8 +34,8 @@ function connect(id){let h=demoHelpers.find(x=>x.id===id);if(connections.some(c=
 function renderConnections(){let el=document.getElementById('connectionList');if(!connections.length){el.innerHTML='<div class="tile muted">No demo connection requests yet. Visit Find helpers to try the sample flow.</div>';return}el.innerHTML=connections.map((c,i)=>`<article class="tile"><span class="pill">${c.category}</span><h3>${c.name}</h3><div class="small">${c.time}</div><p class="status">${c.status}</p>${c.status==='Waiting for recipient approval'?`<div class="actions"><button class="primary" onclick="approve(${i})">Simulate mutual approval</button><button class="secondary" onclick="decline(${i})">Cancel</button></div>`:''}<div class="small">${c.status==='Mutual approval simulated'?'Demo conversation stage: messaging is not connected.':''}</div></article>`).join('')}
 function approve(i){connections[i].status='Mutual approval simulated';localStorage.setItem('ow_connections',JSON.stringify(connections));renderConnections()}function decline(i){connections[i].status='Cancelled';localStorage.setItem('ow_connections',JSON.stringify(connections));renderConnections()}
 document.getElementById('filterCategory').addEventListener('change',renderHelpers);document.getElementById('goalForm').addEventListener('submit',e=>{e.preventDefault();let r={nickname:document.getElementById('nickname').value,category:document.getElementById('category').value,country:document.getElementById('country').value,type:document.getElementById('supportType').value,goal:document.getElementById('goal').value,details:document.getElementById('details').value};requests.push(r);localStorage.setItem('ow_requests',JSON.stringify(requests));document.getElementById('formStatus').textContent='Saved in this browser as a demo. It has not been published or sent to anyone.';e.target.reset()});renderHelpers();
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://rlkfbohwixxuhsyjalqi.supabase.co";
 
