@@ -63,10 +63,10 @@ console.log("ONE WORLD Supabase connected!");
 <button type="button" onclick="logIn()">Login</button>
 
 <p id="authResult"></p>
-<h2>Create Your Profile</h2>
-  <input id="profileNickname" type="text" placeholder="Enter your nickname">
-  <button type="button" onclick="saveProfile()">Save Nickname</button>
-  <p id="profileResult"></p>
+async function saveProfile() {
+  const nickname = document.getElementById("profileNickname").value.trim();
+  const resultEl = document.getElementById("profileResult");
+  resultEl.textContent = "Saving...";
 
 
   <h2>Publish a Positive Tile</h2>
