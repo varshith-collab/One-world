@@ -116,6 +116,27 @@ async function logIn() {
   document.getElementById("authResult").textContent =
     error ? error.message : "Login successful!";
 }
-  </script>
+ async function saveProfile() {
+  const nickname = document.getElementById("profileNickname").value.trim();
+  const resultEl = document.getElementById("profileResult");
+
+  if (!nickname) {
+    resultEl.textContent = "Please enter a nickname.";
+    return;
+  }
+
+  const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+  if (userError || !user) {
+    resultEl.textContent = "Please login first.";
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("profiles")
+    .upsert({ id: user.id, nickname: nickname });
+
+  resultEl.textContent = error ? error.message : "Nickname saved successfully!";
+ }
+</script>
 </body>
 </html>
