@@ -48,4 +48,38 @@ const supabaseClient = window.supabase.createClient(
 
 console.log("ONE WORLD Supabase connected!");
 </script>
-</script></body></html>
+</script>
+<div class="wrap">
+  <h1>ONE WORLD</h1>
+  <p>One World. One Positive Impact.</p>
+<h2>Welcome to ONE WORLD</h2>
+
+<input id="email" type="email" placeholder="Enter your email">
+
+<input id="password" type="password" placeholder="Enter your password">
+
+<button type="button" onclick="signUp()">Sign Up</button>
+
+<button type="button" onclick="logIn()">Login</button>
+
+<p id="authResult"></p>
+  <h2>Create Your Profile</h2>
+  <input id="nickname" type="text" placeholder="Enter your nickname">
+
+  <h2>Publish a Positive Tile</h2>
+  <textarea id="message" placeholder="Share a positive message"></textarea>
+
+  <select id="category">
+    <option value="education">Education</option>
+    <option value="career">Career</option>
+    <option value="travel">Travel</option>
+    <option value="business">Business</option>
+    <option value="daily">Daily</option>
+    <option value="other">Other</option>
+  </select>
+
+  <button onclick="publishTile()">Publish Tile</button>
+  <p id="result"></p>
+</div>  
+</body>
+</html>
