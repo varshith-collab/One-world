@@ -4,8 +4,108 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081020">
 <title>ONE WORLD — Global Support Network</title>
 <style>
-:root{--bg:#081020;--panel:#101c31;--panel2:#13233b;--cyan:#00d9ff;--green:#22c55e;--muted:#9aabc2;--white:#f5f8ff;--line:#263750}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% -10%,#123b55 0,transparent 34%),var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1160px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:2px;font-size:22px}.brand span{color:var(--cyan)}.tag{color:var(--muted);font-size:12px}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button,.secondary{background:#172840;color:var(--white);border:1px solid var(--line);padding:10px 14px;border-radius:12px}.nav button.active,.primary{background:linear-gradient(100deg,#00bfe8,#22c55e);color:#06111d;font-weight:800;border:0}.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:18px;margin:30px 0}.panel{background:linear-gradient(145deg,#12213a,#0d192b);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 50px #0003}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.05;margin:10px 0}.hero h1 span{color:var(--cyan)}.hero p,.muted{color:var(--muted)}.globe{min-height:220px;display:grid;place-items:center;background:radial-gradient(circle,#103e59,#0b192b 65%);overflow:hidden}.earth{width:170px;height:170px;border-radius:50%;border:1px solid #00d9ff88;box-shadow:0 0 35px #00d9ff44,inset -20px -10px 30px #0008;background:radial-gradient(circle at 35% 30%,#2dd4bf,#0d6483 40%,#102d52 70%);position:relative}.earth:before,.earth:after{content:"";position:absolute;border:1px solid #7beaff88;border-radius:50%;inset:20px -25px;transform:rotate(-25deg)}.earth:after{inset:-8px 35px;transform:rotate(45deg)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin:26px 0 12px}.section-head h2{margin:0;font-size:23px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile,.helper{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}.tile .country,.small{font-size:12px;color:var(--muted)}.tile p{font-size:17px;margin:12px 0}.pill{display:inline-block;border:1px solid #28516a;color:#8deaff;background:#0b2b3c;padding:4px 9px;border-radius:30px;font-size:11px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:#b6c5d8}.field input,.field select,.field textarea{width:100%;background:#091526;color:white;border:1px solid var(--line);padding:12px;border-radius:10px;outline:none}.field textarea{min-height:90px;resize:vertical}.full{grid-column:1/-1}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.primary,.secondary{padding:11px 16px;border-radius:11px}.helper h3{margin:7px 0 2px}.helper p{color:var(--muted);margin:7px 0}.helper .actions button{font-size:13px}.notice{border-left:3px solid #fbbf24;background:#30281166;padding:12px 14px;border-radius:8px;color:#f8e7b0;font-size:13px;margin:18px 0}.status{font-size:12px;color:#86efac}.hidden{display:none}.footer{border-top:1px solid var(--line);margin-top:35px;padding:20px 0;color:var(--muted);font-size:12px}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.wrap{padding:15px}}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, "Segoe UI", sans-serif;
+}
+
+body {
+  background-color: #f2f5f9;
+  color: #1e293b;
+  line-height: 1.5;
+  padding: 16px;
+}
+
+.wrap {
+  max-width: 520px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  background-color: #0b2545;
+  color: #ffffff;
+  padding: 18px 20px;
+  font-size: 22px;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.wrap > p:first-of-type {
+  background-color: #134074;
+  color: #e2e8f0;
+  text-align: center;
+  padding: 6px 12px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-size: 16px;
+  color: #0b2545;
+  border-bottom: 2px solid #e2e8f0;
+  padding: 10px 20px 6px;
+  margin-top: 12px;
+}
+
+input, select, textarea {
+  display: block;
+  width: calc(100% - 40px);
+  margin: 10px 20px;
+  padding: 10px 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #0f172a;
+  background-color: #ffffff;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15);
+}
+
+button {
+  display: inline-block;
+  width: calc(100% - 40px);
+  margin: 6px 20px 10px;
+  padding: 10px 16px;
+  background-color: #0b2545;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+#authResult, #profileResult, #result {
+  margin: 6px 20px 14px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+  background-color: #f8fafc;
+  border-left: 3px solid #0b2545;
+  border-radius: 2px;
+  min-height: 20px;
+}
 </style></head>
 <body><div class="wrap">
 <header class="top"><div><div class="brand">ONE <span>WORLD</span></div><div class="tag">YOUR GOAL. OUR GLOBAL COMMUNITY.</div></div><nav class="nav"><button class="active" data-tab="home">Home</button><button data-tab="create">Create a goal</button><button data-tab="matches">Find helpers</button><button data-tab="connections">Connections</button></nav></header>
