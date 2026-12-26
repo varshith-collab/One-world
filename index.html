@@ -137,6 +137,33 @@ async function logIn() {
 
   resultEl.textContent = error ? error.message : "Nickname saved successfully!";
  }
+ async function publishTile() {
+  const message = document.getElementById("message").value.trim();
+  const category = document.getElementById("category").value;
+  const resultEl = document.getElementById("result");
+
+  if (!message) {
+    resultEl.textContent = "Please enter a positive message.";
+    return;
+  }
+
+  const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+  if (userError || !user) {
+    resultEl.textContent = "Please login first.";
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("tiles")
+    .insert({ user_id: user.id, message: message, category: category });
+
+  if (error) {
+    resultEl.textContent = error.message;
+  } else {
+    resultEl.textContent = "Tile published successfully!";
+    document.getElementById("message").value = "";
+  }
+ }   
 </script>
 </body>
 </html>
