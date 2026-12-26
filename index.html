@@ -139,7 +139,7 @@ async function logIn() {
  }
  async function publishTile() {
   const message = document.getElementById("message").value.trim();
-  const category = document.getElementById("category").value;
+  const category = document.getElementById("category").value.trim().toLowerCase();
   const resultEl = document.getElementById("result");
 
   if (!message) {
